@@ -36,11 +36,13 @@
             // 
             // BrightnessSlider
             // 
+            BrightnessSlider.LargeChange = 10;
             BrightnessSlider.Location = new Point(12, 12);
             BrightnessSlider.Maximum = 255;
+            BrightnessSlider.Minimum = 10;
             BrightnessSlider.Name = "BrightnessSlider";
             BrightnessSlider.Size = new Size(200, 45);
-            BrightnessSlider.SmallChange = 10;
+            BrightnessSlider.SmallChange = 5;
             BrightnessSlider.TabIndex = 0;
             BrightnessSlider.Value = 100;
             BrightnessSlider.Scroll += BrightnessSlider_Scroll;
@@ -49,6 +51,7 @@
             // 
             BrightnessUpDown.Location = new Point(218, 12);
             BrightnessUpDown.Maximum = new decimal(new int[] { 255, 0, 0, 0 });
+            BrightnessUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             BrightnessUpDown.Name = "BrightnessUpDown";
             BrightnessUpDown.Size = new Size(47, 23);
             BrightnessUpDown.TabIndex = 1;
