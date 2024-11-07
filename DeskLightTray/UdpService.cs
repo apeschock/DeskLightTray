@@ -76,6 +76,7 @@ namespace DeskLightTray
         public void OpenIpAddressForm()
         {
             IPAddressForm?.SetDisplayedIP(this.GetIP());
+            IPAddressForm.SetDesktopLocation(Cursor.Position.X - 200, Cursor.Position.Y - 200);
             IPAddressForm?.ShowDialog();
         }
     }

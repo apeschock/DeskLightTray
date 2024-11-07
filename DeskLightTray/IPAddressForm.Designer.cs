@@ -58,7 +58,8 @@
             Controls.Add(applyButton);
             Controls.Add(ipAddressTextBox);
             Name = "IPAddressForm";
-            Text = "IPAddress";
+            StartPosition = FormStartPosition.Manual;
+            Text = "IP Address";
             ResumeLayout(false);
             PerformLayout();
         }
