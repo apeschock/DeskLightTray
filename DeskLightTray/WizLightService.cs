@@ -43,7 +43,7 @@ namespace DeskLightTray
         private async Task GetState()
         {
             await UdpService.SendUpd(WizCommands.Pilot);
-            var incoming = await UdpService.ReceiveUdp();
+            var incoming = UdpService.ReceiveUdp();
             if (incoming != null)
             {
                 var stringData = incoming.Split("{");
@@ -59,18 +59,29 @@ namespace DeskLightTray
 
         public async Task<List<ToolStripMenuItem>> GetAllContextMenuOptions()
         {
-            await this.GetState();
-            var mainItem = new ToolStripMenuItem("Wiz");
+            try
+            {
+                await this.GetState();
+                var mainItem = new ToolStripMenuItem("Wiz");
 
-            var powerItem = new ToolStripMenuItem("Power", null, PowerCallback);
-            powerItem.Checked = currentData.state;
-            mainItem.DropDownItems.Add(powerItem);
+                var powerItem = new ToolStripMenuItem("Power", null, PowerCallback);
+                powerItem.Checked = currentData.state;
+                mainItem.DropDownItems.Add(powerItem);
 
-            var brightness = new ToolStripMenuItem("Brightness", null, BrightnessCallback);
-            mainItem.DropDownItems.Add(brightness);
+                var brightness = new ToolStripMenuItem("Brightness", null, BrightnessCallback);
+                mainItem.DropDownItems.Add(brightness);
 
+                var ipAddress = new ToolStripMenuItem("Change IP Address", null, SetIPAddressCallback);
+                mainItem.DropDownItems.Add(ipAddress);
 
-            return new List<ToolStripMenuItem> { mainItem };
+                return new List<ToolStripMenuItem> { mainItem };
+            }
+            catch
+            {
+                var mainItem = new ToolStripMenuItem("Wiz not Connected");
+                mainItem.DropDownItems.Add(new ToolStripMenuItem("Change IP Address", null, SetIPAddressCallback));
+                return new List<ToolStripMenuItem>() { mainItem };
+            }
         }
 
         async void PowerCallback(Object? sender, EventArgs e)
@@ -83,6 +94,11 @@ namespace DeskLightTray
             await this.GetState();
             BrightnessForm brightnessForm = new BrightnessForm(this, currentData.dimming, MAX_BRIGHTNESS);
             brightnessForm.ShowDialog();
+        }
+
+        void SetIPAddressCallback(Object? sender, EventArgs e)
+        {
+            UdpService?.OpenIpAddressForm();
         }
 
         public async Task HotkeyActions(Keys key)

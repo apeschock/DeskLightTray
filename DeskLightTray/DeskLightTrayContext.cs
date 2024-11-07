@@ -43,7 +43,7 @@ namespace DeskLightTray
                 return;
             }
 
-            foreach (var service in Seeds.GetServiceMenus())
+            foreach (var service in menuServices)
             {
                 menuStrip.Items.AddRange((await service.GetAllContextMenuOptions()).ToArray());
             }

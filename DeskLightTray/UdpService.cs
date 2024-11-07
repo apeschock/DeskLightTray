@@ -13,10 +13,12 @@ namespace DeskLightTray
     public class UdpService
     {
         UdpClient client;
-        const string DefaultIpAddress = "10.0.0.31";
+        string DefaultIpAddress = Properties.Settings.Default.IpAddress;
         const int UdpPort = 38899;
         IPEndPoint? EndPoint;
         IPAddressForm? IPAddressForm;
+
+        private const int Timeout = 1000;
 
         public UdpService() 
         {
@@ -32,25 +34,49 @@ namespace DeskLightTray
             await client.SendAsync(buffer, buffer.Length, EndPoint);;
         }
 
-        public async Task<string> ReceiveUdp()
+        public string ReceiveUdp()
         {
-            var receiveData = await client.ReceiveAsync();
-            return Encoding.UTF8.GetString(receiveData.Buffer);
+            var task = client.ReceiveAsync();
+
+            Task.WaitAny(task, Task.Delay(Timeout));
+            if(task.IsCompleted)
+                return Encoding.UTF8.GetString(task.Result.Buffer);
+            else
+                throw new NotSupportedException("Failed to receive UDP data.");
+        }
+
+        private void ResetClient()
+        {
+            client.Close();
+            client.Dispose();
+            client = new UdpClient();
         }
 
         public void SetIP(IPAddress ip)
         {
             EndPoint = new IPEndPoint(ip, UdpPort);
+            ResetClient();
+            Properties.Settings.Default.IpAddress = ip.ToString();
+            Properties.Settings.Default.Save();
         }
 
         public void SetIP(string ip)
         {
-            EndPoint = new IPEndPoint(IPAddress.Parse(ip), UdpPort);
+            if (IPAddress.TryParse(ip, out IPAddress? ipAddress))
+                SetIP(ipAddress);
+            else
+                throw new ArgumentException("Failed to change the IP Address");
         }
 
         public string GetIP()
         {
             return EndPoint!.Address.ToString();
+        }
+
+        public void OpenIpAddressForm()
+        {
+            IPAddressForm?.SetDisplayedIP(this.GetIP());
+            IPAddressForm?.ShowDialog();
         }
     }
 }

@@ -21,6 +21,11 @@ namespace DeskLightTray
             ipAddressTextBox.Text = serviceLink.GetIP();
         }
 
+        public void SetDisplayedIP(string ip)
+        {
+            ipAddressTextBox.Text = ip;
+        }
+
         private void applyButton_Click(object sender, EventArgs e)
         {
             IPAddress ip;
