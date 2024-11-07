@@ -31,7 +31,7 @@ namespace DeskLightTray
         {
             byte[] buffer = Encoding.ASCII.GetBytes(command);
 
-            await client.SendAsync(buffer, buffer.Length, EndPoint);;
+            await client.SendAsync(buffer, buffer.Length, EndPoint);
         }
 
         public string ReceiveUdp()

@@ -42,19 +42,21 @@ namespace DeskLightTray
 
         private async Task GetState()
         {
+            LightHeader? headerData = null;
             await UdpService.SendUpd(WizCommands.Pilot);
-            var incoming = UdpService.ReceiveUdp();
-            if (incoming != null)
+            do
             {
-                var stringData = incoming.Split("{");
-                var lightData = "{" + stringData.Last();
-                lightData = lightData.Remove(lightData.Length - 1);
-                currentData = JsonConvert.DeserializeObject<LightData>(lightData)!;
-            }
-            else
-            {
-                currentData = new LightData();
-            }
+                var incoming = UdpService.ReceiveUdp();
+                if (incoming != null)
+                {
+                    headerData = JsonConvert.DeserializeObject<LightHeader>(incoming);
+                    currentData = headerData?.result ?? new LightData();
+                }
+                else
+                {
+                    currentData = new LightData();
+                }
+            } while (headerData?.lastMethod != "getPilot");
         }
 
         public async Task<List<ToolStripMenuItem>> GetAllContextMenuOptions()
@@ -93,6 +95,7 @@ namespace DeskLightTray
         {
             await this.GetState();
             BrightnessForm brightnessForm = new BrightnessForm(this, currentData.dimming, MAX_BRIGHTNESS);
+            brightnessForm.SetDesktopLocation(Cursor.Position.X - 200, Cursor.Position.Y - 200);
             brightnessForm.ShowDialog();
         }
 
@@ -120,6 +123,13 @@ namespace DeskLightTray
         public static string Dim = "{\"id\":1,\"method\":\"setState\",\"params\":{\"dimming\":";
         public static string Pilot = "{\"method\":\"getPilot\",\"params\":{}}";
         public static string UnDim = "{\"method\": \"setState\", \"params\":{\"dimming\":100}}";
+    }
+
+    public class LightHeader
+    {
+        [JsonProperty("method")]
+        public string lastMethod { get; set; }
+        public LightData result { get; set; }
     }
 
     //Object for return to parse to

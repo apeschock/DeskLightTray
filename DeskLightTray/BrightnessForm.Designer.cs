@@ -38,23 +38,21 @@
             // 
             BrightnessSlider.Location = new Point(12, 12);
             BrightnessSlider.Maximum = 255;
-            BrightnessSlider.Minimum = 2;
             BrightnessSlider.Name = "BrightnessSlider";
             BrightnessSlider.Size = new Size(200, 45);
             BrightnessSlider.SmallChange = 10;
             BrightnessSlider.TabIndex = 0;
-            BrightnessSlider.Value = 2;
+            BrightnessSlider.Value = 100;
             BrightnessSlider.Scroll += BrightnessSlider_Scroll;
             // 
             // BrightnessUpDown
             // 
             BrightnessUpDown.Location = new Point(218, 12);
             BrightnessUpDown.Maximum = new decimal(new int[] { 255, 0, 0, 0 });
-            BrightnessUpDown.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
             BrightnessUpDown.Name = "BrightnessUpDown";
             BrightnessUpDown.Size = new Size(47, 23);
             BrightnessUpDown.TabIndex = 1;
-            BrightnessUpDown.Value = new decimal(new int[] { 2, 0, 0, 0 });
+            BrightnessUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
             BrightnessUpDown.ValueChanged += BrightnessUpDown_ValueChanged;
             // 
             // BrightnessForm
@@ -65,6 +63,7 @@
             Controls.Add(BrightnessUpDown);
             Controls.Add(BrightnessSlider);
             Name = "BrightnessForm";
+            StartPosition = FormStartPosition.Manual;
             Text = "Brightness";
             ((System.ComponentModel.ISupportInitialize)BrightnessSlider).EndInit();
             ((System.ComponentModel.ISupportInitialize)BrightnessUpDown).EndInit();
